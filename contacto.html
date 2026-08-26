@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto — Cedro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="nav__logo">Cedro<span>.</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menú</a></li>
+      <li><a href="reservaciones.html">Reservaciones</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+    </ul>
+    <a href="reservaciones.html" class="btn btn--primario nav__cta">Reservar mesa</a>
+    <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </nav>
+  <div class="nav__mobile">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menú</a>
+    <a href="reservaciones.html">Reservaciones</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html" aria-current="page">Contacto</a>
+    <a href="reservaciones.html" class="btn btn--primario btn--ancho">Reservar mesa</a>
+  </div>
+</header>
+
+<section class="subhero" style="background-image:url('https://images.unsplash.com/photo-1516684163977-84cc7de8c7c8?fm=jpg&q=75&w=1600&auto=format&fit=crop');">
+  <div class="container subhero__content">
+    <span class="eyebrow" style="color:#e8c9a8">Visítanos</span>
+    <h1>Contacto</h1>
+    <p>Estamos en el corazón de la ciudad, con mesa lista para ti.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid--2" style="align-items:start">
+    <div>
+      <span class="eyebrow">Ubicación</span>
+      <h2>Cómo llegar</h2>
+      <p class="muted">Av. de los Cedros 148, Col. Centro, Morelia, Michoacán.</p>
+
+      <div class="map-wrap" style="margin:1.5rem 0">
+        <iframe
+          src="https://www.google.com/maps?q=Centro%20Historico%20Morelia%20Michoacan&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación de Cedro en el mapa">
+        </iframe>
+      </div>
+
+      <h3>Horario</h3>
+      <p class="muted">Martes a domingo: 13:00 – 22:30 hrs<br>Lunes: cerrado</p>
+
+      <h3>Teléfono</h3>
+      <p class="muted"><a href="tel:+524431234567">443 123 4567</a></p>
+
+      <h3>Redes sociales</h3>
+      <p class="muted">
+        <a href="#" style="color:var(--color-terracota);font-weight:700">Instagram</a> ·
+        <a href="#" style="color:var(--color-terracota);font-weight:700">Facebook</a>
+      </p>
+    </div>
+
+    <div class="card" style="padding:2rem">
+      <h2>Escríbenos</h2>
+      <p class="muted">¿Dudas, eventos privados o comentarios? Mándanos un mensaje.</p>
+      <form id="form-contacto" novalidate>
+        <div class="form-grid" style="margin-top:1rem">
+          <div class="field">
+            <label for="c-nombre">Nombre</label>
+            <input type="text" id="c-nombre" name="nombre" required>
+          </div>
+          <div class="field">
+            <label for="c-email">Correo</label>
+            <input type="email" id="c-email" name="email" required>
+          </div>
+          <div class="field">
+            <label for="c-mensaje">Mensaje</label>
+            <textarea id="c-mensaje" name="mensaje" rows="4" required></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primario btn--ancho" style="margin-top:1rem">Enviar mensaje</button>
+        <div class="form-msg form-msg--ok" id="c-msg-ok">¡Gracias! Te responderemos muy pronto.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="index.html" class="nav__logo" style="color:var(--color-crema)">Cedro<span style="color:var(--color-terracota)">.</span></a>
+      <p style="margin-top:.8rem;max-width:320px">Cocina mexicana contemporánea. Ingredientes de temporada, sabor de siempre.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+      </div>
+    </div>
+    <div>
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="menu.html">Menú</a></li>
+        <li><a href="reservaciones.html">Reservaciones</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horario</h4>
+      <p>Mar – Dom<br>13:00 – 22:30 hrs</p>
+      <p>Lunes cerrado</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Cedro — Cocina de Temporada. Proyecto de portafolio, marca ficticia.</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+document.getElementById('form-contacto').addEventListener('submit', (e) => {
+  e.preventDefault();
+  document.getElementById('c-msg-ok').classList.add('is-visible');
+  e.target.reset();
+});
+</script>
+</body>
+</html>

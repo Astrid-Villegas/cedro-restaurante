@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reservaciones — Cedro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="nav__logo">Cedro<span>.</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menú</a></li>
+      <li><a href="reservaciones.html" aria-current="page">Reservaciones</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    <a href="reservaciones.html" class="btn btn--primario nav__cta">Reservar mesa</a>
+    <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </nav>
+  <div class="nav__mobile">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menú</a>
+    <a href="reservaciones.html" aria-current="page">Reservaciones</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contacto</a>
+  </div>
+</header>
+
+<section class="subhero" style="background-image:url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?fm=jpg&q=75&w=1600&auto=format&fit=crop');">
+  <div class="container subhero__content">
+    <span class="eyebrow" style="color:#e8c9a8">Aparta tu lugar</span>
+    <h1>Reservaciones</h1>
+    <p>Martes a domingo, de 13:00 a 22:00 hrs. Confirmamos disponibilidad al instante.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:640px">
+    <div class="card" style="padding:2rem">
+
+      <form id="form-reserva" novalidate>
+        <div class="form-grid form-grid--2">
+
+          <div class="field" id="f-fecha">
+            <label for="fecha">Fecha</label>
+            <input type="date" id="fecha" name="fecha" required>
+            <small class="error">Elige una fecha válida (cerramos los lunes).</small>
+          </div>
+
+          <div class="field" id="f-hora">
+            <label for="hora">Hora</label>
+            <select id="hora" name="hora" required>
+              <option value="" disabled selected>Selecciona una hora</option>
+              <option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option>
+              <option>15:00</option><option>15:30</option><option>19:00</option><option>19:30</option>
+              <option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option>
+            </select>
+            <small class="error">Selecciona un horario dentro de nuestro servicio.</small>
+          </div>
+
+          <div class="field" id="f-personas">
+            <label for="personas">Número de personas</label>
+            <input type="number" id="personas" name="personas" min="1" max="12" value="2" required>
+            <small class="error">De 1 a 12 personas.</small>
+          </div>
+
+          <div class="field" id="f-telefono">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="443 123 4567" required>
+            <small class="error">Ingresa un teléfono válido.</small>
+          </div>
+
+          <div class="field" id="f-nombre" style="grid-column:1 / -1">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" required>
+            <small class="error">Ingresa tu nombre.</small>
+          </div>
+
+          <div class="field" style="grid-column:1 / -1">
+            <label for="notas">Notas (opcional)</label>
+            <textarea id="notas" name="notas" rows="3" placeholder="Alergias, celebraciones, alguna solicitud especial…"></textarea>
+          </div>
+        </div>
+
+        <p id="disponibilidad" class="muted" style="margin-top:1rem;min-height:1.4em"></p>
+
+        <button type="submit" class="btn btn--primario btn--ancho" id="btn-reservar" style="margin-top:.5rem">Confirmar reservación</button>
+
+        <div class="form-msg form-msg--ok" id="msg-ok">
+          ¡Reservación confirmada! Te esperamos. Guarda esta fecha y hora.
+        </div>
+        <div class="form-msg form-msg--error" id="msg-error"></div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="index.html" class="nav__logo" style="color:var(--color-crema)">Cedro<span style="color:var(--color-terracota)">.</span></a>
+      <p style="margin-top:.8rem;max-width:320px">Cocina mexicana contemporánea. Ingredientes de temporada, sabor de siempre.</p>
+    </div>
+    <div>
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="menu.html">Menú</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horario</h4>
+      <p>Mar – Dom<br>13:00 – 22:30 hrs</p>
+      <p>Lunes cerrado</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Cedro — Cocina de Temporada. Proyecto de portafolio, marca ficticia.</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/config.js"></script>
+<script src="js/reservaciones.js"></script>
+</body>
+</html>

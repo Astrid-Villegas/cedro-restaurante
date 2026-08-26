@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de reservas — Cedro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .admin-bar {
+    background: var(--color-verde);
+    color: var(--color-crema);
+    padding: 1rem 0;
+  }
+  .admin-bar .container { display:flex; align-items:center; justify-content:space-between; }
+  table.reservas { width:100%; border-collapse: collapse; background:#fff; border-radius: var(--radius-md); overflow:hidden; box-shadow: var(--shadow-card); }
+  table.reservas th, table.reservas td { padding: .85rem 1rem; text-align:left; font-size:.92rem; border-bottom:1px solid #eee6d8; }
+  table.reservas th { background: var(--color-crema-suave); color: var(--color-verde); font-family: var(--font-titulo); font-weight:700; }
+  table.reservas tr:last-child td { border-bottom:none; }
+  .kpis { display:grid; gap:1rem; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); margin-bottom:1.5rem; }
+  .kpi { background:#fff; border-radius:var(--radius-md); box-shadow:var(--shadow-card); padding:1.2rem; }
+  .kpi__num { font-family:var(--font-titulo); font-size:1.9rem; color:var(--color-terracota); }
+  .kpi__label { font-size:.82rem; color:#55524c; text-transform:uppercase; letter-spacing:.05em; }
+  .btn-mini { border:none; background:none; color:#b3261e; font-weight:700; cursor:pointer; font-size:.85rem; }
+</style>
+</head>
+<body>
+
+<div class="admin-bar">
+  <div class="container">
+    <div>
+      <strong style="font-family:var(--font-titulo)">Cedro — Panel de reservas</strong>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem">
+      <span id="admin-user" class="muted" style="color:#dcd6c6;font-size:.88rem"></span>
+      <button id="btn-logout" class="btn btn--secundario" style="padding:.5rem 1.1rem">Salir</button>
+    </div>
+  </div>
+</div>
+
+<section class="section section--tight">
+  <div class="container">
+
+    <div style="display:flex;flex-wrap:wrap;align-items:end;gap:1rem;margin-bottom:1.5rem">
+      <div class="field" style="max-width:220px">
+        <label for="filtro-fecha">Ver reservas del día</label>
+        <input type="date" id="filtro-fecha">
+      </div>
+      <button id="btn-hoy" class="btn btn--oscuro" style="padding:.85rem 1.4rem">Hoy</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi__num" id="kpi-total">–</div><div class="kpi__label">Reservaciones</div></div>
+      <div class="kpi"><div class="kpi__num" id="kpi-personas">–</div><div class="kpi__label">Personas esperadas</div></div>
+      <div class="kpi"><div class="kpi__num" id="kpi-proxima">–</div><div class="kpi__label">Próxima reserva</div></div>
+    </div>
+
+    <div style="overflow-x:auto">
+      <table class="reservas">
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Personas</th>
+            <th>Notas</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tabla-reservas">
+          <tr><td colspan="6" class="muted" style="padding:1.5rem">Cargando…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<script src="../js/config.js"></script>
+<script>
+const token = sessionStorage.getItem('cedro_admin_token');
+if (!token) window.location.href = 'login.html';
+
+document.getElementById('admin-user').textContent = sessionStorage.getItem('cedro_admin_user') || '';
+
+document.getElementById('btn-logout').addEventListener('click', () => {
+  sessionStorage.removeItem('cedro_admin_token');
+  sessionStorage.removeItem('cedro_admin_user');
+  window.location.href = 'login.html';
+});
+
+const filtroFecha = document.getElementById('filtro-fecha');
+const hoyISO = new Date().toISOString().slice(0, 10);
+filtroFecha.value = hoyISO;
+
+document.getElementById('btn-hoy').addEventListener('click', () => {
+  filtroFecha.value = hoyISO;
+  cargarReservas();
+});
+filtroFecha.addEventListener('change', cargarReservas);
+
+async function cargarReservas() {
+  const tbody = document.getElementById('tabla-reservas');
+  tbody.innerHTML = '<tr><td colspan="6" class="muted" style="padding:1.5rem">Cargando…</td></tr>';
+
+  try {
+    const res = await fetch(`${window.CEDRO_API}/admin/reservations?fecha=${filtroFecha.value}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    if (res.status === 401) {
+      sessionStorage.removeItem('cedro_admin_token');
+      window.location.href = 'login.html';
+      return;
+    }
+
+    const data = await res.json();
+    const reservas = data.reservaciones || [];
+
+    document.getElementById('kpi-total').textContent = reservas.length;
+    document.getElementById('kpi-personas').textContent = reservas.reduce((s, r) => s + r.personas, 0);
+    document.getElementById('kpi-proxima').textContent = reservas[0] ? reservas[0].hora.slice(0, 5) : '—';
+
+    if (reservas.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" class="muted" style="padding:1.5rem">Sin reservaciones para este día.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = reservas.map(r => `
+      <tr data-id="${r.id}">
+        <td><strong>${r.hora.slice(0,5)}</strong></td>
+        <td>${escapeHtml(r.nombre)}</td>
+        <td>${escapeHtml(r.telefono)}</td>
+        <td>${r.personas}</td>
+        <td class="muted">${escapeHtml(r.notas || '—')}</td>
+        <td><button class="btn-mini" data-cancel="${r.id}">Cancelar</button></td>
+      </tr>
+    `).join('');
+
+    tbody.querySelectorAll('[data-cancel]').forEach(btn => {
+      btn.addEventListener('click', () => cancelarReserva(btn.dataset.cancel));
+    });
+  } catch (err) {
+    tbody.innerHTML = '<tr><td colspan="6" class="muted" style="padding:1.5rem">No se pudo conectar con el servidor.</td></tr>';
+  }
+}
+
+async function cancelarReserva(id) {
+  if (!confirm('¿Cancelar esta reservación?')) return;
+  try {
+    const res = await fetch(`${window.CEDRO_API}/admin/reservations/${id}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (res.ok) cargarReservas();
+  } catch (err) {
+    alert('No se pudo cancelar la reservación.');
+  }
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+cargarReservas();
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menú — Cedro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="nav__logo">Cedro<span>.</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html" aria-current="page">Menú</a></li>
+      <li><a href="reservaciones.html">Reservaciones</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    <a href="reservaciones.html" class="btn btn--primario nav__cta">Reservar mesa</a>
+    <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </nav>
+  <div class="nav__mobile">
+    <a href="index.html">Home</a>
+    <a href="menu.html" aria-current="page">Menú</a>
+    <a href="reservaciones.html">Reservaciones</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="reservaciones.html" class="btn btn--primario btn--ancho">Reservar mesa</a>
+  </div>
+</header>
+
+<section class="subhero" style="background-image:url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?fm=jpg&q=75&w=1600&auto=format&fit=crop');">
+  <div class="container subhero__content">
+    <span class="eyebrow" style="color:#e8c9a8">Nuestra carta</span>
+    <h1>Menú</h1>
+    <p>De temporada, sujeto a cambios según lo que llegue fresco del mercado esa semana.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:840px">
+
+    <div class="menu-tabs" role="tablist" aria-label="Categorías del menú">
+      <button class="menu-tab is-active" data-target="entradas">Entradas</button>
+      <button class="menu-tab" data-target="fuertes">Fuertes</button>
+      <button class="menu-tab" data-target="postres">Postres</button>
+      <button class="menu-tab" data-target="bebidas">Bebidas</button>
+    </div>
+
+    <div id="entradas" class="menu-category is-active">
+      <h2 style="margin-bottom:1.5rem">Entradas</h2>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Tostada de atún de temporada</div>
+          <div class="menu-item__desc">Atún fresco marinado, aguacate, chile serrano y crujiente de tortilla azul.</div>
+        </div>
+        <div class="menu-item__price">$145</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Esquites de la casa</div>
+          <div class="menu-item__desc">Granos de elote a la leña, mayonesa de chintextle, queso añejo y polvo de chile piquín.</div>
+        </div>
+        <div class="menu-item__price">$95</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Guacamole y totopos de la casa</div>
+          <div class="menu-item__desc">Aguacate martajado, jitomate, cebolla morada, cilantro y totopos hechos a mano.</div>
+        </div>
+        <div class="menu-item__price">$120</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Sopa de milpa</div>
+          <div class="menu-item__desc">Caldo de elote, calabaza, flor de calabaza y epazote de nuestra huerta.</div>
+        </div>
+        <div class="menu-item__price">$110</div>
+      </div>
+    </div>
+
+    <div id="fuertes" class="menu-category">
+      <h2 style="margin-bottom:1.5rem">Fuertes</h2>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Mole negro de temporada</div>
+          <div class="menu-item__desc">Mole de más de 20 ingredientes, pechuga de pollo de rancho y arroz rojo.</div>
+        </div>
+        <div class="menu-item__price">$255</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Costilla de cerdo en adobo</div>
+          <div class="menu-item__desc">12 horas de cocción lenta, adobo de chiles secos, puré de camote y ejotes salteados.</div>
+        </div>
+        <div class="menu-item__price">$285</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Pescado a la talla</div>
+          <div class="menu-item__desc">Pescado del día, achiote, mantequilla de chile guajillo y arroz de coco.</div>
+        </div>
+        <div class="menu-item__price">$310</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Tacos de cochinita al comal</div>
+          <div class="menu-item__desc">Cochinita pibil, cebolla morada encurtida, tortilla hecha en el comal. Orden de 3.</div>
+        </div>
+        <div class="menu-item__price">$175</div>
+      </div>
+    </div>
+
+    <div id="postres" class="menu-category">
+      <h2 style="margin-bottom:1.5rem">Postres</h2>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Flan de cajeta</div>
+          <div class="menu-item__desc">Flan clásico bañado en cajeta de cabra, con un toque de sal de grano.</div>
+        </div>
+        <div class="menu-item__price">$95</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Pastel de elote tibio</div>
+          <div class="menu-item__desc">Con helado de vainilla de la casa y polvo de amaranto tostado.</div>
+        </div>
+        <div class="menu-item__price">$100</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Chocolate de metate</div>
+          <div class="menu-item__desc">Ganache de cacao de Oaxaca, canela y galleta de maíz.</div>
+        </div>
+        <div class="menu-item__price">$105</div>
+      </div>
+    </div>
+
+    <div id="bebidas" class="menu-category">
+      <h2 style="margin-bottom:1.5rem">Bebidas</h2>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Margarita de Cedro</div>
+          <div class="menu-item__desc">Tequila blanco, licor de naranja, limón y sal de gusano.</div>
+        </div>
+        <div class="menu-item__price">$140</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Mezcal de la casa</div>
+          <div class="menu-item__desc">Selección de mezcales artesanales de Oaxaca, servido con naranja y sal de chapulín.</div>
+        </div>
+        <div class="menu-item__price">$130</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Agua fresca del día</div>
+          <div class="menu-item__desc">Pregunta a tu mesero por la fruta de temporada.</div>
+        </div>
+        <div class="menu-item__price">$55</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item__name">Café de olla</div>
+          <div class="menu-item__desc">Café de grano mexicano, piloncillo y canela.</div>
+        </div>
+        <div class="menu-item__price">$60</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section section--tight text-center" style="background:var(--color-crema-suave)">
+  <div class="container">
+    <h2>¿Listo para probarlo?</h2>
+    <a href="reservaciones.html" class="btn btn--primario" style="margin-top:.5rem">Reservar mesa</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="index.html" class="nav__logo" style="color:var(--color-crema)">Cedro<span style="color:var(--color-terracota)">.</span></a>
+      <p style="margin-top:.8rem;max-width:320px">Cocina mexicana contemporánea. Ingredientes de temporada, sabor de siempre.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+      </div>
+    </div>
+    <div>
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="menu.html">Menú</a></li>
+        <li><a href="reservaciones.html">Reservaciones</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horario</h4>
+      <p>Mar – Dom<br>13:00 – 22:30 hrs</p>
+      <p>Lunes cerrado</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Cedro — Cocina de Temporada. Proyecto de portafolio, marca ficticia.</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('is-active'));
+    document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('is-active'));
+    tab.classList.add('is-active');
+    document.getElementById(tab.dataset.target).classList.add('is-active');
+  });
+});
+</script>
+</body>
+</html>

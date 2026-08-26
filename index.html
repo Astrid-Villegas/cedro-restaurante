@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cedro — Cocina de Temporada</title>
+<meta name="description" content="Cedro, cocina mexicana contemporánea. Ingredientes de temporada, sabor de siempre. Reserva tu mesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="nav__logo">Cedro<span>.</span></a>
+    <ul class="nav__links">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="menu.html">Menú</a></li>
+      <li><a href="reservaciones.html">Reservaciones</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    <a href="reservaciones.html" class="btn btn--primario nav__cta">Reservar mesa</a>
+    <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </nav>
+  <div class="nav__mobile">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="menu.html">Menú</a>
+    <a href="reservaciones.html">Reservaciones</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="reservaciones.html" class="btn btn--primario btn--ancho">Reservar mesa</a>
+  </div>
+</header>
+
+<section class="hero" style="background-image:url('https://images.unsplash.com/photo-1648437595587-e6a8b0cdf1f9?fm=jpg&q=75&w=1800&auto=format&fit=crop');">
+  <div class="container hero__content">
+    <span class="eyebrow" style="color:#e8c9a8">Cocina mexicana contemporánea</span>
+    <h1>Ingredientes de temporada, sabor de siempre.</h1>
+    <p>En Cedro cocinamos con lo que da la tierra cada mes. Una mesa cálida, platillos con raíz mexicana y una mirada de hoy.</p>
+    <div class="hero__actions">
+      <a href="reservaciones.html" class="btn btn--primario">Reservar mesa</a>
+      <a href="menu.html" class="btn btn--secundario">Ver el menú</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid--3">
+      <div>
+        <span class="badge">De temporada</span>
+        <h3 style="margin-top:.8rem">Menú que cambia con el mes</h3>
+        <p class="muted">Trabajamos con productores locales y ajustamos el menú según lo que esté en su mejor punto cada temporada.</p>
+      </div>
+      <div>
+        <span class="badge">Cocina de leña</span>
+        <h3 style="margin-top:.8rem">Técnicas tradicionales</h3>
+        <p class="muted">Comal, molcajete y leña: las mismas herramientas de siempre, con una presentación pensada para hoy.</p>
+      </div>
+      <div>
+        <span class="badge">Casa abierta</span>
+        <h3 style="margin-top:.8rem">Una mesa para compartir</h3>
+        <p class="muted">Espacios cálidos pensados para sobremesas largas, en pareja, en familia o con amigos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--verde">
+  <div class="container" style="display:grid;gap:2rem;grid-template-columns:1fr;align-items:center">
+    <div class="grid" style="grid-template-columns:1fr;gap:2.5rem" >
+      <div style="max-width:560px">
+        <span class="eyebrow">Nuestra propuesta</span>
+        <h2>Sabor con memoria, mesa con intención</h2>
+        <p style="color:#e6e1d3">Cedro nació de la idea de que la cocina mexicana contemporánea no tiene que perder su raíz para sentirse actual. Cada platillo parte de una receta tradicional, reinterpretada con técnica y productos de temporada.</p>
+        <a href="nosotros.html" class="btn btn--secundario" style="margin-top:1rem">Conoce nuestra historia</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container text-center">
+    <span class="eyebrow">Reservaciones</span>
+    <h2>Aparta tu mesa en minutos</h2>
+    <p class="muted" style="max-width:520px;margin:0 auto 1.5rem">Elige fecha, hora y número de personas. Confirmamos disponibilidad al instante.</p>
+    <a href="reservaciones.html" class="btn btn--primario">Reservar mesa</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="index.html" class="nav__logo" style="color:var(--color-crema)">Cedro<span style="color:var(--color-terracota)">.</span></a>
+      <p style="margin-top:.8rem;max-width:320px">Cocina mexicana contemporánea. Ingredientes de temporada, sabor de siempre.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+      </div>
+    </div>
+    <div>
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="menu.html">Menú</a></li>
+        <li><a href="reservaciones.html">Reservaciones</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horario</h4>
+      <p>Mar – Dom<br>13:00 – 22:30 hrs</p>
+      <p>Lunes cerrado</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Cedro — Cocina de Temporada. Proyecto de portafolio, marca ficticia.</div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
